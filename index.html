@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>${nomes[tipoDoc]} - ${dadosProcesso.interessado}</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            padding: 40px; 
+            line-height: 1.6; 
+            font-size: 12pt;
+        }
+        .header-box {
+            border: 2px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        h3 { 
+            text-align: center; 
+            color: #000; 
+            margin-bottom: 30px; 
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        p { margin-bottom: 12px; text-align: justify; }
+        ol { margin: 15px 0; }
+        li { margin-bottom: 8px; }
+        .placeholder { background: none; color: inherit; font-weight: inherit; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .underline { text-decoration: underline; }
+        @media print {
+            body { margin: 0; padding: 20px; font-size: 11pt; }
+            .header-box { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    ${conteudo}
+</body>
+</html>`;
+
+            // Criar e fazer download do arquivo
+            const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${nomes[tipoDoc]} - ${dadosProcesso.interessado} - Auto ${dadosProcesso.numeroAuto}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Atualizar documentos em tempo real
+        document.getElementById('processoForm').addEventListener('input', function() {
+            if (document.querySelector('.status-complete')) {
+                const form = document.getElementById('processoForm');
+                const formData = new FormData(form);
+                
+                for (let [key, value] of formData.entries()) {
+                    dadosProcesso[key] = value;
+                }
+                atualizarDocumentos();
+            }
+        });
+
+        // Inicializar valores padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('dataAuto').value = hoje;
+            
+            // Definir valores fixos
+            document.getElementById('coordenadoria').value = 'Oliveira';
+            document.getElementById('enderecoCompleto').value = `Avenida Coronel Benjamin Guimarães, 1361 - Dom Bosco
+CEP: 35540-000
+Telefone: (37) 3331 5033 - 3332 7284
+E-mail: crol@ima.mg.gov.br
+Cidade: Oliveira`;
+        });
+    </script>
+</body>
+</html>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Documentos - IMA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2d7d32 0%, #388e3c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .form-section h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #4caf50;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #1b5e20;
+            font-size: 0.9em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .documents-section {
+            background: white;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .document-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 18px;
+            background: #ecf0f1;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .tab.active {
+            background: #4caf50;
+            color: white;
+        }
+
+        .document-content {
+            display: none;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 500px;
+            border: 1px solid #dee2e6;
+        }
+
+        .document-content.active {
+            display: block;
+        }
+
+        .document-preview {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            line-height: 1.6;
+            font-size: 0.95em;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .document-preview h3 {
+            color: #1b5e20;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .document-preview table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .document-preview table, .document-preview th, .document-preview td {
+            border: 1px solid #000;
+        }
+
+        .document-preview th, .document-preview td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .document-preview .header-box {
+            border: 2px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 0.9em;
+        }
+
+        .placeholder {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-incomplete {
+            background-color: #f44336;
+        }
+
+        .status-complete {
+            background-color: #4caf50;
+        }
+
+        .info-box {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 1200px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-section {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                max-height: none;
+            }
+
+            .documents-section {
+                max-height: none;
+            }
+        }
+
+        .underline {
+            text-decoration: underline;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Sistema de Documentos IMA</h1>
+            <p>Instituto Mineiro de Agropecuária - Geração Automatizada de Processos</p>
+        </div>
+
+        <div class="content">
+            <div class="form-section">
+                <h2>📋 Dados do Processo</h2>
+                <form id="processoForm">
+                    <div class="form-group">
+                        <label for="numeroProcesso">Número do Processo:</label>
+                        <input type="text" id="numeroProcesso" name="numeroProcesso" placeholder="XXXX/GDA/XXX/XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interessado">Interessado/Autuado:</label>
+                        <input type="text" id="interessado" name="interessado" placeholder="Nome completo ou Razão Social">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpfCnpj">CPF/CNPJ:</label>
+                        <input type="text" id="cpfCnpj" name="cpfCnpj" placeholder="000.000.000-00 ou 00.000.000/0001-00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroAuto">Número do Auto de Infração:</label>
+                        <input type="text" id="numeroAuto" name="numeroAuto" placeholder="XXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataAuto">Data do Auto:</label>
+                        <input type="date" id="dataAuto" name="dataAuto">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroAnimais">Número de Animais:</label>
+                        <input type="number" id="numeroAnimais" name="numeroAnimais" placeholder="XX" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoAnimal">Tipo de Animal:</label>
+                        <select id="tipoAnimal" name="tipoAnimal">
+                            <option value="">Selecione</option>
+                            <option value="bovinos">Bovinos</option>
+                            <option value="bubalinos">Bubalinos</option>
+                            <option value="bovinos/bubalinos">Bovinos/Bubalinos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorUFEMG">Valor em UFEMGs:</label>
+                        <input type="number" id="valorUFEMG" name="valorUFEMG" placeholder="Será calculado automaticamente" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorPorExtenso">Valor por Extenso:</label>
+                        <input type="text" id="valorPorExtenso" name="valorPorExtenso" placeholder="Será preenchido automaticamente" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coordenadoria">Coordenadoria Regional:</label>
+                        <input type="text" id="coordenadoria" name="coordenadoria" value="Oliveira" readonly style="background: #f0f0f0;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="municipio">Município:</label>
+                        <input type="text" id="municipio" name="municipio" placeholder="Nome do município">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enderecoCompleto">Endereço da Coordenadoria:</label>
+                        <textarea id="enderecoCompleto" name="enderecoCompleto" readonly style="background: #f0f0f0;">Avenida Coronel Benjamin Guimarães, 1361 - Dom Bosco
+CEP: 35540-000
+Telefone: (37) 3331 5033 - 3332 7284
+E-mail: crol@ima.mg.gov.br
+Cidade: Oliveira</textarea>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💡 Informação</h4>
+                        <p>O valor da multa é calculado automaticamente: 25 UFEMGs por animal (conforme § 1° do artigo 7° da Lei 10.021/1989)</p>
+                    </div>
+
+                    <button type="button" class="btn" onclick="gerarDocumentos()">
+                        🚀 Gerar Documentos Padronizados
+                    </button>
+                </form>
+            </div>
+
+            <div class="documents-section">
+                <h2>📄 Documentos Oficiais IMA</h2>
+                
+                <div class="document-tabs">
+                    <button class="tab active" onclick="showDocument('decisao')">
+                        <span class="status-indicator status-incomplete" id="status-decisao"></span>
+                        Decisão Administrativa
+                    </button>
+                    <button class="tab" onclick="showDocument('oficio')">
+                        <span class="status-indicator status-incomplete" id="status-oficio"></span>
+                        Ofício de Comunicação
+                    </button>
+                </div>
+
+                <div id="doc-decisao" class="document-content active">
+                    <div class="document-preview">
+                        <div class="header-box">
+                            <h3>DECISÃO ADMINISTRATIVA</h3>
+                        </div>
+                        
+                        <p><strong>Processo:</strong> <span class="placeholder">[PROCESSO]</span></p>
+                        <p><strong>Interessado:</strong> <span class="placeholder">[INTERESSADO]</span></p>
+                        <p><strong>CPF/CNPJ nº:</strong> <span class="placeholder">[CPF/CNPJ]</span></p>
+                        <p><strong>Auto de Infração nº <span class="placeholder">[NUMERO_AUTO]</span>, de <span class="placeholder">[DATA_AUTO]</span>.</strong></p>
+                        
+                        <div style="margin: 30px 0; text-align: justify;">
+                            <p>No exercício da competência a mim delegada pelo Diretor-Geral do Instituto Mineiro de Agropecuária-IMA, conforme Portaria IMA nº 2375, de 05 de maio de 2025, uma vez analisados aos autos do processo em referência e tudo achado conforme a lei e o direito, e</p>
+                            
+                            <p style="margin-top: 15px;">Considerando que não houve apresentação de defesa ao Auto de Infração acima referenciado, e que foi lavrada a Certidão de Revelia de fls. XX,</p>
+                            
+                            <p style="margin-top: 15px;">Considerando tratar-se de infração: <strong><em>"Deixar de vacinar animais, (<span class="placeholder">[TIPO_ANIMAL]</span>) contra febre aftosa"</em></strong>, e sendo esta a irregularidade constatada pela autoridade fiscalizadora,</p>
+                            
+                            <p style="margin-top: 15px;">Considerando o número de animais envolvidos (<span class="placeholder">[NUM_ANIMAIS]</span> <span class="placeholder">[TIPO_ANIMAL]</span>) e a vinculação do valor de 25 UFEMGs/animal, para efeito de cálculo do valor da multa a ser aplicada, conforme § 1° do artigo 7° da Lei 10.021 de 06 de dezembro de 1989,</p>
+                        </div>
+
+                        <div class="header-box" style="font-size: 1.1em;">
+                            <strong>DECIDO PELA APLICAÇÃO DA PENALIDADE DE MULTA NO VALOR DE <span class="placeholder">[VALOR_UFEMG]</span> (<span class="placeholder">[VALOR_EXTENSO]</span>) UFEMGs.</strong>
+                        </div>
+
+                        <p style="text-align: center; margin-top: 30px;"><strong><span class="placeholder">[MUNICIPIO]</span>, <span class="placeholder">[DATA_DECISAO]</span>.</strong></p>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <p>_________________________________</p>
+                            <p><strong>Coordenador Regional</strong></p>
+                            <p><strong>Coordenadoria Regional de <span class="placeholder">[COORDENADORIA]</span></strong></p>
+                            <p><strong>Instituto Mineiro de Agropecuária</strong></p>
+                        </div>
+                    </div>
+                    <button class="btn download-btn" onclick="downloadDocument('decisao')">
+                        📥 Baixar Decisão Administrativa
+                    </button>
+                </div>
+
+                <div id="doc-oficio" class="document-content">
+                    <div class="document-preview">
+                        <p><strong>OF. CR. n. ___/___</strong></p>
+                        
+                        <p style="margin: 20px 0;"><span class="placeholder">[MUNICIPIO]</span>, <span class="placeholder">[DATA_OFICIO]</span>.</p>
+                        
+                        <p><strong>Senhor(a) <span class="placeholder">[INTERESSADO]</span>,</strong></p>
+                        
+                        <p style="margin: 20px 0; text-align: justify;">Pelo presente, notificamos que foi <strong>JULGADO PROCEDENTE</strong> o Auto de Infração nº <span class="placeholder">[NUMERO_AUTO]</span>, de <span class="placeholder">[DATA_AUTO]</span>, nos termos do Julgamento ou Decisão Administrativa anexo referente ao processo administrativo n° <span class="placeholder">[PROCESSO]</span>.</p>
+                        
+                        <p style="text-align: justify;">Salientamos que a não apresentação de recurso à penalidade imposta no prazo de até <strong>20 (vinte) dias</strong> contados do recebimento desta comunicação, a decisão administrativa tornar-se-á definitiva.</p>
+                        
+                        <p style="margin: 20px 0;"><strong>O referido recurso deverá conter:</strong></p>
+                        
+                        <ol style="text-align: justify; line-height: 1.8;">
+                            <li>identificação completa do autuado ou de seu procurador com cópia do RG e CPF ou CNPJ (cópia da última alteração do contrato social);</li>
+                            <li>identificação do Auto de Infração -- número, série e data da lavratura do Auto de Infração;</li>
+                            <li>identificação do número do Processo -- número do Processo;</li>
+                            <li>cópia de comprovante de endereço urbano do autuado, emitido a menos de sessenta dias ou cópia do comprovante de endereço urbano de terceiros para recebimento de correspondência, <strong>declarado por ambas as partes</strong>;</li>
+                            <li>exposição dos fatos e considerações de forma explícita, especificando também as provas que pretende produzir. Não será considerado como recurso apenas a apresentação de documentos como a declaração de vacina, ficha sanitária ou outros;</li>
+                            <li>data e assinatura do autuado ou do seu procurador. Quando feito por procurador, é indispensável a apresentação da procuração.</li>
+                            <li>O referido recurso deverá ser endereçado a:</li>
+                        </ol>
+                        
+                        <div style="margin: 20px 0; padding: 15px; border: 1px solid #ccc;">
+                            <p><strong>Instituto Mineiro de Agropecuária</strong></p>
+                            <p>A/C Diretor-Geral do Instituto Mineiro de Agropecuária</p>
+                            <p>Avenida Coronel Benjamin Guimarães, 1361 - Dom Bosco</p>
+                            <p>CEP: 35540-000 - Oliveira/MG</p>
+                            <p>Telefone: (37) 3331 5033 - 3332 7284</p>
+                            <p>E-mail: crol@ima.mg.gov.br</p>
+                        </div>
+                        
+                        <p style="text-align: justify;"><strong>Observação: Caso o autuado seja falecido, apresentar no endereço indicado acima (item 7 acima), a identificação completa do inventariante ou herdeiros (certidão de óbito, termo de inventariança OU partilha) e endereço urbano para contato.</strong></p>
+                        
+                        <p style="margin: 30px 0;">Atenciosamente,</p>
+                        
+                        <div style="margin: 30px 0;">
+                            <p><strong>Coordenadoria Regional <span class="placeholder">[COORDENADORIA]</span></strong></p>
+                            <p><strong>Instituto Mineiro de Agropecuária-IMA</strong></p>
+                            <p style="margin-top: 20px;">_________________________________</p>
+                            <p>Carimbo / MASP / Assinatura</p>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <p><strong>Ao(À) Senhor(a)</strong></p>
+                            <p><span class="placeholder">[INTERESSADO]</span></p>
+                            <p><span class="placeholder">[MUNICIPIO]</span>-MG</p>
+                        </div>
+                    </div>
+                    <button class="btn download-btn" onclick="downloadDocument('oficio')">
+                        📥 Baixar Ofício de Comunicação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dadosProcesso = {};
+
+        // Formatação automática de CPF/CNPJ
+        document.getElementById('cpfCnpj').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                // CPF
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            } else {
+                // CNPJ
+                value = value.replace(/(\d{2})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1/$2');
+                value = value.replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+            }
+            e.target.value = value;
+        });
+
+        // Cálculo automático do valor da multa
+        document.getElementById('numeroAnimais').addEventListener('input', function() {
+            const numAnimais = parseInt(this.value) || 0;
+            const valorTotal = numAnimais * 25;
+            document.getElementById('valorUFEMG').value = valorTotal;
+            document.getElementById('valorPorExtenso').value = numeroParaExtenso(valorTotal);
+        });
+
+        function numeroParaExtenso(numero) {
+            const unidades = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+            const dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+            const centenas = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+            const especiais = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+
+            if (numero === 0) return 'zero';
+            if (numero === 100) return 'cem';
+
+            let resultado = '';
+            
+            // Centenas
+            if (numero >= 100) {
+                resultado += centenas[Math.floor(numero / 100)];
+                numero = numero % 100;
+                if (numero > 0) resultado += ' e ';
+            }
+            
+            // Dezenas especiais (10-19)
+            if (numero >= 10 && numero <= 19) {
+                resultado += especiais[numero - 10];
+            } else {
+                // Dezenas normais
+                if (numero >= 20) {
+                    resultado += dezenas[Math.floor(numero / 10)];
+                    numero = numero % 10;
+                    if (numero > 0) resultado += ' e ';
+                }
+                
+                // Unidades
+                if (numero >= 1 && numero <= 9) {
+                    resultado += unidades[numero];
+                }
+            }
+            
+            return resultado;
+        }
+
+        function showDocument(docType) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.document-content').forEach(content => content.style.display = 'none');
+
+            event.target.classList.add('active');
+            document.getElementById('doc-' + docType).style.display = 'block';
+        }
+
+        function gerarDocumentos() {
+            const form = document.getElementById('processoForm');
+            const formData = new FormData(form);
+            
+            dadosProcesso = {};
+            for (let [key, value] of formData.entries()) {
+                dadosProcesso[key] = value;
+            }
+
+            // Campos obrigatórios
+            const camposObrigatorios = [
+                'numeroProcesso', 'interessado', 'cpfCnpj', 'numeroAuto', 
+                'dataAuto', 'numeroAnimais', 'tipoAnimal', 'municipio'
+            ];
+            
+            const camposVazios = camposObrigatorios.filter(campo => !dadosProcesso[campo]);
+
+            if (camposVazios.length > 0) {
+                alert('Por favor, preencha todos os campos obrigatórios: ' + camposVazios.join(', '));
+                return;
+            }
+
+            atualizarDocumentos();
+
+            // Atualizar status
+            document.getElementById('status-decisao').className = 'status-indicator status-complete';
+            document.getElementById('status-oficio').className = 'status-indicator status-complete';
+
+            alert('📄 Documentos oficiais gerados com sucesso!');
+        }
+
+        function atualizarDocumentos() {
+            const hoje = new Date();
+            const dataHoje = hoje.toLocaleDateString('pt-BR');
+            const mesAno = hoje.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            const dataFormatada = dadosProcesso.dataAuto ? 
+                new Date(dadosProcesso.dataAuto + 'T12:00:00').toLocaleDateString('pt-BR') : '';
+
+            const documentos = document.querySelectorAll('.document-content');
+            documentos.forEach(doc => {
+                let html = doc.innerHTML;
+                html = html.replace(/\[PROCESSO\]/g, dadosProcesso.numeroProcesso || '[PROCESSO]');
+                html = html.replace(/\[INTERESSADO\]/g, dadosProcesso.interessado || '[INTERESSADO]');
+                html = html.replace(/\[CPF\/CNPJ\]/g, dadosProcesso.cpfCnpj || '[CPF/CNPJ]');
+                html = html.replace(/\[NUMERO_AUTO\]/g, dadosProcesso.numeroAuto || '[NUMERO_AUTO]');
+                html = html.replace(/\[DATA_AUTO\]/g, dataFormatada || '[DATA_AUTO]');
+                html = html.replace(/\[NUM_ANIMAIS\]/g, dadosProcesso.numeroAnimais || '[NUM_ANIMAIS]');
+                html = html.replace(/\[TIPO_ANIMAL\]/g, dadosProcesso.tipoAnimal || '[TIPO_ANIMAL]');
+                html = html.replace(/\[VALOR_UFEMG\]/g, dadosProcesso.valorUFEMG || '[VALOR_UFEMG]');
+                html = html.replace(/\[VALOR_EXTENSO\]/g, dadosProcesso.valorPorExtenso || '[VALOR_EXTENSO]');
+                html = html.replace(/\[COORDENADORIA\]/g, 'Oliveira');
+                html = html.replace(/\[MUNICIPIO\]/g, dadosProcesso.municipio || '[MUNICIPIO]');
+                html = html.replace(/\[DATA_DECISAO\]/g, dataHoje);
+                html = html.replace(/\[DATA_OFICIO\]/g, dataHoje);
+                doc.innerHTML = html;
+            });
+        }
+
+        function downloadDocument(tipoDoc) {
+            if (!dadosProcesso.interessado) {
+                alert('Por favor, gere os documentos primeiro preenchendo o formulário.');
+                return;
+            }
+
+            const nomes = {
+                'decisao': 'Decisão Administrativa',
+                'oficio': 'Ofício de Comunicação da Decisão'
+            };
+
+            const conteudo = document.getElementById('doc-' + tipoDoc).querySelector('.document-preview').innerHTML;
+            
+            // Criar HTML completo para download
+            const htmlCompleto = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
