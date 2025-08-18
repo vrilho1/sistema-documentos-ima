@@ -380,6 +380,7 @@ Cidade: Oliveira</textarea>
                     </div>
 
                     <button type="button" class="btn" onclick="gerarDocumentos()">🚀 Gerar Documentos Padronizados</button>
+                    <button type="button" class="btn" onclick="alert('Botão de teste clicado!')">Testar Botão</button>
                 </form>
             </div>
 
@@ -462,4 +463,332 @@ Cidade: Oliveira</textarea>
                             <p><strong>Instituto Mineiro de Agropecuária</strong></p>
                             <p>A/C Diretor-Geral do Instituto Mineiro de Agropecuária</p>
                             <p>Avenida Coronel Benjamin Guimarães, 1361 - Dom Bosco</p>
-                            <p>CEP: 35540-000
+                            <p>CEP: 35540-000 - Oliveira/MG</p>
+                            <p>Telefone: (37) 3331 5033 - 3332 7284</p>
+                            <p>E-mail: crol@ima.mg.gov.br</p>
+                        </div>
+                        
+                        <p style="text-align: justify;"><strong>Observação: Caso o autuado seja falecido, apresentar no endereço indicado acima (item 7 acima), a identificação completa do inventariante ou herdeiros (certidão de óbito, termo de inventariança OU partilha) e endereço urbano para contato.</strong></p>
+                        
+                        <p style="margin: 30px 0;">Atenciosamente,</p>
+                        
+                        <div style="margin: 30px 0;">
+                            <p><strong>Coordenadoria Regional <span class="placeholder">[COORDENADORIA]</span></strong></p>
+                            <p><strong>Instituto Mineiro de Agropecuária-IMA</strong></p>
+                            <p style="margin-top: 20px;">_________________________________</p>
+                            <p>Carimbo / MASP / Assinatura</p>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <p><strong>Ao(À) Senhor(a)</strong></p>
+                            <p><span class="placeholder">[INTERESSADO]</span></p>
+                            <p><span class="placeholder">[MUNICIPIO]</span>-MG</p>
+                        </div>
+                    </div>
+                    <button class="btn download-btn" onclick="downloadDocument('oficio')">📥 Baixar Ofício de Comunicação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Script JavaScript carregado em: ' + new Date().toLocaleString('pt-BR'));
+
+        let dadosProcesso = {};
+
+        // Formatação automática de CPF/CNPJ
+        const cpfCnpjInput = document.getElementById('cpfCnpj');
+        if (cpfCnpjInput) {
+            cpfCnpjInput.addEventListener('input', function(e) {
+                console.log('Formatando CPF/CNPJ:', e.target.value);
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                } else {
+                    value = value.replace(/(\d{2})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1/$2');
+                    value = value.replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+                }
+                e.target.value = value;
+            });
+        } else {
+            console.error('Elemento cpfCnpj não encontrado.');
+        }
+
+        // Cálculo automático do valor da multa
+        const numeroAnimaisInput = document.getElementById('numeroAnimais');
+        if (numeroAnimaisInput) {
+            numeroAnimaisInput.addEventListener('input', function() {
+                console.log('Calculando multa para número de animais:', this.value);
+                const numAnimais = parseInt(this.value) || 0;
+                const valorTotal = numAnimais * 25;
+                const valorUFEMG = document.getElementById('valorUFEMG');
+                const valorPorExtenso = document.getElementById('valorPorExtenso');
+                if (valorUFEMG) valorUFEMG.value = valorTotal;
+                if (valorPorExtenso) valorPorExtenso.value = numeroParaExtenso(valorTotal);
+            });
+        } else {
+            console.error('Elemento numeroAnimais não encontrado.');
+        }
+
+        function numeroParaExtenso(numero) {
+            console.log('Convertendo número para extenso:', numero);
+            const unidades = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+            const dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+            const centenas = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+            const especiais = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+
+            if (numero === 0) return 'zero';
+            if (numero === 100) return 'cem';
+
+            let resultado = '';
+            if (numero >= 100) {
+                resultado += centenas[Math.floor(numero / 100)];
+                numero = numero % 100;
+                if (numero > 0) resultado += ' e ';
+            }
+ marido            if (numero >= 10 && numero <= 19) {
+                resultado += especiais[numero - 10];
+            } else {
+                if (numero >= 20) {
+                    resultado += dezenas[Math.floor(numero / 10)];
+                    numero = numero % 10;
+                    if (numero > 0) resultado += ' e ';
+                }
+                if (numero >= 1 && numero <= 9) {
+                    resultado += unidades[numero];
+                }
+            }
+            return resultado;
+        }
+
+        function showDocument(docType) {
+            console.log('Exibindo documento:', docType);
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.document-content').forEach(content => content.style.display = 'none');
+            const tab = document.querySelector(`button[onclick="showDocument('${docType}')"]`);
+            if (tab) tab.classList.add('active');
+            else console.error('Aba para ' + docType + ' não encontrada.');
+            const docContent = document.getElementById('doc-' + docType);
+            if (docContent) docContent.style.display = 'block';
+            else console.error('Elemento doc-' + docType + ' não encontrado.');
+        }
+
+        function gerarDocumentos() {
+            console.log('Botão Gerar Documentos clicado em: ' + new Date().toLocaleString('pt-BR'));
+            const form = document.getElementById('processoForm');
+            if (!form) {
+                console.error('Formulário processoForm não encontrado.');
+                alert('Erro interno: Formulário não encontrado.');
+                return;
+            }
+
+            const formData = new FormData(form);
+            dadosProcesso = {};
+            for (let [key, value] of formData.entries()) {
+                dadosProcesso[key] = value.trim();
+            }
+
+            // Campos obrigatórios
+            const camposObrigatorios = [
+                'numeroProcesso', 'interessado', 'cpfCnpj', 'numeroAuto', 
+                'dataAuto', 'numeroAnimais', 'tipoAnimal', 'municipio'
+            ];
+            const camposVazios = camposObrigatorios.filter(campo => !dadosProcesso[campo] || dadosProcesso[campo] === 'Selecione');
+
+            console.log('Dados do formulário:', dadosProcesso);
+            console.log('Campos vazios:', camposVazios);
+
+            if (camposVazios.length > 0) {
+                console.warn('Campos obrigatórios não preenchidos:', camposVazios);
+                alert('Por favor, preencha todos os campos obrigatórios: ' + camposVazios.join(', '));
+                return;
+            }
+
+            atualizarDocumentos();
+            const statusDecisao = document.getElementById('status-decisao');
+            const statusOficio = document.getElementById('status-oficio');
+            if (statusDecisao) statusDecisao.className = 'status-indicator status-complete';
+            else console.error('Elemento status-decisao não encontrado.');
+            if (statusOficio) statusOficio.className = 'status-indicator status-complete';
+            else console.error('Elemento status-oficio não encontrado.');
+            alert('📄 Documentos oficiais gerados com sucesso!');
+        }
+
+        function atualizarDocumentos() {
+            console.log('Atualizando documentos com dados:', dadosProcesso);
+            const hoje = new Date();
+            const dataHoje = formatarDataBR(hoje);
+            const dataFormatada = dadosProcesso.dataAuto ? formatarDataBR(new Date(dadosProcesso.dataAuto)) : '[DATA_AUTO]';
+
+            const documentos = document.querySelectorAll('.document-content');
+            if (documentos.length === 0) {
+                console.error('Nenhum elemento .document-content encontrado.');
+                alert('Erro interno: Documentos não encontrados.');
+                return;
+            }
+
+            documentos.forEach(doc => {
+                const preview = doc.querySelector('.document-preview');
+                if (!preview) {
+                    console.error('Elemento .document-preview não encontrado em:', doc.id);
+                    return;
+                }
+                let html = preview.innerHTML;
+                html = html.replace(/\[PROCESSO\]/g, dadosProcesso.numeroProcesso || '[PROCESSO]');
+                html = html.replace(/\[INTERESSADO\]/g, dadosProcesso.interessado || '[INTERESSADO]');
+                html = html.replace(/\[CPF\/CNPJ\]/g, dadosProcesso.cpfCnpj || '[CPF/CNPJ]');
+                html = html.replace(/\[NUMERO_AUTO\]/g, dadosProcesso.numeroAuto || '[NUMERO_AUTO]');
+                html = html.replace(/\[DATA_AUTO\]/g, dataFormatada);
+                html = html.replace(/\[NUM_ANIMAIS\]/g, dadosProcesso.numeroAnimais || '[NUM_ANIMAIS]');
+                html = html.replace(/\[TIPO_ANIMAL\]/g, dadosProcesso.tipoAnimal || '[TIPO_ANIMAL]');
+                html = html.replace(/\[VALOR_UFEMG\]/g, dadosProcesso.valorUFEMG || '[VALOR_UFEMG]');
+                html = html.replace(/\[VALOR_EXTENSO\]/g, dadosProcesso.valorPorExtenso || '[VALOR_EXTENSO]');
+                html = html.replace(/\[COORDENADORIA\]/g, 'Oliveira');
+                html = html.replace(/\[MUNICIPIO\]/g, dadosProcesso.municipio || '[MUNICIPIO]');
+                html = html.replace(/\[DATA_DECISAO\]/g, dataHoje);
+                html = html.replace(/\[DATA_OFICIO\]/g, dataHoje);
+                preview.innerHTML = html;
+            });
+            console.log('Documentos atualizados com sucesso.');
+        }
+
+        function formatarDataBR(data) {
+            console.log('Formatando data:', data);
+            const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 
+                           'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+            return `${data.getDate()} de ${meses[data.getMonth()]} de ${data.getFullYear()}`;
+        }
+
+        function downloadDocument(tipoDoc) {
+            console.log('Botão Download clicado para:', tipoDoc);
+            try {
+                if (!dadosProcesso.interessado) {
+                    console.warn('Download bloqueado: dadosProcesso.interessado não definido.');
+                    alert('Por favor, gere os documentos primeiro preenchendo o formulário.');
+                    return;
+                }
+
+                const nomes = {
+                    'decisao': 'Decisão Administrativa',
+                    'oficio': 'Ofício de Comunicação da Decisão'
+                };
+
+                const docElement = document.getElementById('doc-' + tipoDoc);
+                if (!docElement) {
+                    console.error('Elemento doc-' + tipoDoc + ' não encontrado.');
+                    alert('Erro interno: Documento não encontrado.');
+                    return;
+                }
+
+                const conteudo = docElement.querySelector('.document-preview').innerHTML;
+                if (!conteudo) {
+                    console.error('Conteúdo do documento não encontrado para:', tipoDoc);
+                    alert('Erro ao gerar o documento. Verifique o console para detalhes.');
+                    return;
+                }
+
+                const htmlCompleto = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>${nomes[tipoDoc]} - ${dadosProcesso.interessado}</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            padding: 40px; 
+            line-height: 1.6; 
+            font-size: 12pt;
+        }
+        .header-box {
+            border: 2px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        h3 { 
+            text-align: center; 
+            color: #000; 
+            margin-bottom: 30px; 
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        p { margin-bottom: 12px; text-align: justify; }
+        ol { margin: 15px 0; }
+        li { margin-bottom: 8px; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .underline { text-decoration: underline; }
+        @media print {
+            body { margin: 0; padding: 20px; font-size: 11pt; }
+            .header-box { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    ${conteudo}
+</body>
+</html>`;
+
+                const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${nomes[tipoDoc]} - ${dadosProcesso.interessado} - Auto ${dadosProcesso.numeroAuto}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                console.log('Download concluído para:', tipoDoc);
+            } catch (error) {
+                console.error('Erro ao gerar download:', error);
+                alert('Ocorreu um erro ao baixar o documento. Verifique o console para detalhes.');
+            }
+        }
+
+        // Atualizar documentos em tempo real
+        const processoForm = document.getElementById('processoForm');
+        if (processoForm) {
+            processoForm.addEventListener('input', function() {
+                console.log('Evento de input detectado no formulário.');
+                if (document.querySelector('.status-complete')) {
+                    const formData = new FormData(processoForm);
+                    for (let [key, value] of formData.entries()) {
+                        dadosProcesso[key] = value.trim();
+                    }
+                    atualizarDocumentos();
+                }
+            });
+        } else {
+            console.error('Formulário processoForm não encontrado.');
+        }
+
+        // Inicializar valores padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado, inicializando valores padrão em: ' + new Date().toLocaleString('pt-BR'));
+            const hoje = new Date().toISOString().split('T')[0];
+            const dataAuto = document.getElementById('dataAuto');
+            const coordenadoria = document.getElementById('coordenadoria');
+            const enderecoCompleto = document.getElementById('enderecoCompleto');
+            if (dataAuto) dataAuto.value = hoje;
+            else console.error('Elemento dataAuto não encontrado.');
+            if (coordenadoria) coordenadoria.value = 'Oliveira';
+            else console.error('Elemento coordenadoria não encontrado.');
+            if (enderecoCompleto) {
+                enderecoCompleto.value = `Avenida Coronel Benjamin Guimarães, 1361 - Dom Bosco
+CEP: 35540-000
+Telefone: (37) 3331 5033 - 3332 7284
+E-mail: crol@ima.mg.gov.br
+Cidade: Oliveira`;
+            } else {
+                console.error('Elemento enderecoCompleto não encontrado.');
+            }
+        });
+    </script>
+</body>
+</html>
